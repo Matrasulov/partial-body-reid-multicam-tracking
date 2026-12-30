@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+
+# Recordings show real people: never commit videos, photos, labels or results
+data/
+outputs/
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.pkl
+
+# Large files: see README
+weights/
+*.pt
+*.pth

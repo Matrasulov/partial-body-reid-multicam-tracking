@@ -1,0 +1,64 @@
+# botsort.yaml
+# BoT-SORT tracker configuration for ultralytics 8.4.x
+# Place this file in the same directory as your Python script
+
+tracker_type: botsort           # tracker algorithm — botsort or bytetrack
+
+# ── Detection thresholds ──────────────────────────────────────────────────────
+track_high_thresh: 0.4          # minimum confidence to create or update a track
+                                 # detections below this are still used to update
+                                 # existing tracks but cannot start new ones
+
+track_low_thresh: 0.1           # minimum confidence to match with existing track
+                                 # detections between low and high thresh are used
+                                 # only to recover lost tracks, not start new ones
+
+new_track_thresh: 0.5           # minimum confidence to initialize a brand new track
+                                 # higher = fewer false tracks started
+
+# ── Track lifecycle ───────────────────────────────────────────────────────────
+track_buffer: 60                # frames to keep a track alive without any detection
+                                 # 60 = 2 seconds at 30fps
+                                 # increase this if people sit down or get occluded
+                                 # for longer periods
+
+# ── Matching ─────────────────────────────────────────────────────────────────
+match_thresh: 0.8               # IoU + ReID similarity threshold for matching
+                                 # detections to existing tracks
+                                 # lower = more strict matching (fewer ID switches)
+                                 # higher = more lenient (may merge different people)
+
+fuse_score: True                # fuse confidence score with IoU during matching
+                                 # REQUIRED in ultralytics 8.4.x
+
+# ── ReID (Re-Identification) ──────────────────────────────────────────────────
+with_reid: True                 # enable appearance-based re-identification
+                                 # uses a feature vector from each person's crop
+                                 # to re-identify them after occlusion
+                                 # set False to disable ReID (faster but loses IDs
+                                 # more easily when people are occluded)
+
+model: auto                     # ReID model: "auto" uses YOLO model features
+                                 # REQUIRED in ultralytics 8.4.x
+                                 # alternatives: path to a custom ReID model
+                                 # "auto" works for almost all cases
+
+# ── Camera Motion Compensation ────────────────────────────────────────────────
+gmc_method: none               # camera motion compensation method
+                                 # sparseOptFlow = Lucas-Kanade sparse optical flow
+                                 #   best for PTZ cameras that pan/tilt
+                                 # orb   = ORB feature matching (more robust, slower)
+                                 # ecc   = Enhanced Correlation Coefficient
+                                 # none  = disable CMC (use for fully static cameras)
+                                 #
+                                 # For indoor fixed cameras use: none
+                                 # For PTZ or moving cameras use: sparseOptFlow
+
+# ── Proximity threshold ───────────────────────────────────────────────────────
+proximity_thresh: 0.5           # minimum IoU for first-stage matching
+                                 # tracks and detections below this IoU are not
+                                 # considered a match in the first pass
+
+appearance_thresh: 0.25         # minimum ReID cosine similarity for a match
+                                 # lower = more strict appearance matching
+                                 # higher = more lenient (may confuse similar people)

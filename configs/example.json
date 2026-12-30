@@ -1,0 +1,12 @@
+{
+  "name": "example",
+  "videos": ["../data/cam1.mp4", "../data/cam2.mp4", "../data/cam3.mp4"],
+  "timestamps": ["../data/cam1_frames.csv", "../data/cam2_frames.csv", "../data/cam3_frames.csv"],
+  "calibration": "../data/calibration.txt",
+  "seats": "../data/seat_rois.json",
+  "image_size": [2880, 1620],
+  "floor_origin": [-234.0, -162.0],
+  "floor_area": [354.0, 348.0],
+  "start": 2.0,
+  "end": 900.0
+}

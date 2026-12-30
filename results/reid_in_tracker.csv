@@ -1,0 +1,10 @@
+model,settings,rec1_IDF1,rec1_right_person,rec1_boxes_with_ID,rec1_ID_switches,rec2_IDF1,rec2_right_person,rec2_boxes_with_ID,rec2_ID_switches,average_IDF1
+CLIP-ReID ViT-B/16,cutoffs and weights,65.0,93.0,76.0,263.8,55.8,94.6,54.4,284.8,60.4
+SOLIDER Swin-S,cutoffs and weights,64.9,93.1,75.0,274.8,50.7,85.5,55.8,351.8,57.8
+TransReID ViT-B/16,cutoffs and weights,63.2,90.3,79.3,319.2,50.8,83.4,61.3,405.0,57.0
+TransReID-SSL ViT-B,cutoffs and weights,61.7,93.8,78.9,305.2,51.0,85.5,54.0,247.4,56.4
+OSNet-AIN x1.0,cutoffs,58.5,91.8,82.3,281.8,53.9,79.4,67.4,359.2,56.2
+TransReID ViT-B/16,cutoffs,55.0,94.4,75.6,163.2,50.4,89.9,51.7,220.4,52.7
+OSNet x1.0,cutoffs,60.3,95.5,72.9,152.4,42.9,72.0,57.7,376.4,51.6
+OSNet-AIN x1.0,cutoffs and weights,58.1,91.6,77.8,289.2,44.9,75.3,61.6,445.2,51.5
+SOLIDER Swin-S,cutoffs,51.4,98.1,53.6,101.4,35.4,92.1,29.5,129.6,43.4

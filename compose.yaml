@@ -1,0 +1,23 @@
+# docker compose run --rm download | track | evaluate
+x-app: &app
+  image: partial-body-reid-multicam-tracking
+  build: .
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  volumes:
+    - ./data:/app/data
+    - ./weights:/app/weights
+    - ./outputs:/app/outputs
+  profiles: [tools]     # each step is started by name, not by "up"
+
+services:
+  download:
+    <<: *app
+    entrypoint: ["./download_weights.sh"]
+
+  track:
+    <<: *app
+    command: ["data/scene.json"]
+
+  evaluate:
+    <<: *app
+    entrypoint: ["python", "evaluate.py"]

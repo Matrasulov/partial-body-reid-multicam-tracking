@@ -1,0 +1,15 @@
+# NVIDIA GPU on Linux, with the NVIDIA Container Toolkit installed:
+#   docker compose -f compose.yaml -f compose.gpu.yaml run --rm --build track
+services:
+  track:
+    image: partial-body-reid-multicam-tracking:gpu
+    build:
+      args:
+        TORCH_BUILD: cu126
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

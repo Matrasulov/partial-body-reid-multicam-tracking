@@ -1,0 +1,8 @@
+# Versions the published benchmark was measured with. Used by Docker and CI.
+ultralytics==8.4.45
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.3.5
+scipy==1.17.1
+opencv-python==4.13.0.92
+gdown==5.2.2

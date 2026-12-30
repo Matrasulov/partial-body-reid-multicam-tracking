@@ -1,0 +1,9 @@
+*
+!*.py
+!LICENSE
+!requirements.txt
+!constraints.txt
+!botsort.yaml
+!download_weights.sh
+!assets/clip_feature_mean.npy
+!configs/example.json
