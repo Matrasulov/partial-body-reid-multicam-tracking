@@ -208,7 +208,8 @@ The tests use made-up data, so they need no videos or weights.
 - [CLIP-ReID](https://github.com/Syliz517/CLIP-ReID) (MIT) and
   [CLIP](https://github.com/openai/CLIP) (MIT)
 - YOLO and BoT-SORT: [Ultralytics](https://github.com/ultralytics/ultralytics) (AGPL-3.0)
-- Compared models, not included here:
+- Models tested for comparison ([scores above](#reid-models); only CLIP-ReID is used by this
+  tracker, so their code and weights are not included):
   [TransReID-SSL](https://github.com/damo-cv/TransReID-SSL),
   [TransReID](https://github.com/damo-cv/TransReID),
   [SOLIDER](https://github.com/tinyvision/SOLIDER-REID),
